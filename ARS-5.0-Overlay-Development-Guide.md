@@ -7,11 +7,11 @@
 5. Export the unique controls using: `NIST SP 800-53 Security and Privacy Control Coverage`
 
 ## Outline changes that are needed in the Overlay
-1. Open the CSV using MS Excel
+1. Open the exported CSVs using MS Excel
 2. Open the template (below) to copy contents into
 
 
 
 
-Temporary Template:
-[Win2019NISTControls.xlsx](https://github.com/CMSgov/saf/files/9003741/Win2019NISTControls.xlsx)
+### Resources:
+Temporary Template: [Win2019NISTControls.xlsx](https://github.com/CMSgov/saf/files/9003741/Win2019NISTControls.xlsx)
