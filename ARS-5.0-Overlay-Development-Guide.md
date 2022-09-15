@@ -11,7 +11,8 @@
 2. Open the template (below) to copy contents into
 
 
-
+### Notes:
+* Top alignment and unwrap text so nothing is missed
 
 ### Resources:
 Temporary Template: [Win2019NISTControls.xlsx](https://github.com/CMSgov/saf/files/9003741/Win2019NISTControls.xlsx)
