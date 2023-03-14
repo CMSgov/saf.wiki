@@ -3,16 +3,22 @@
 1. Clone your baseline profile: `git clone <profile-git-url>`
 2. Run that profile: `inspec json <profile-name> > report.json`
 3. Load up the JSON report in [Heimdall](https://heimdall-lite.mitre.org/)
-4. Export to CSV with the following fields: `ID, Title, Description, Descriptions, Check, Fix, 800-53 Controls`
+4. Export to CSV with the following fields: `ID, Title, Description, CCI (optional), 800-53 Controls`
 5. Export the unique controls using: `NIST SP 800-53 Security and Privacy Control Coverage`
 
 ## Outline changes that are needed in the Overlay
 1. Open the exported CSVs using MS Excel
 2. Open the template (below) to copy contents into
+3. Follow instructions from sheet 1 of the template to fill out the columns
+4. Start going through NIST controls for every STIG/CIS control to find changes/applicability according to [CMS ARS 5](https://www.cms.gov/research-statistics-data-and-systems/cms-information-technology/informationsecurity/information/acceptable-risk-safeguards-50x)
+5. Find out which values in the baseline need to be parameterized (create a branch accordingly)
+6. Note down input names and new ARS values in the tracker for those controls
 
 
 ### Notes:
 * Top alignment and unwrap text so nothing is missed
 
+
+
 ### Resources:
-Temporary Template: [Win2019NISTControls.xlsx](https://github.com/CMSgov/saf/files/9003741/Win2019NISTControls.xlsx)
+[Tracker Template](https://github.com/CMSgov/saf/files/10971841/Tracker_Template.xlsx)
