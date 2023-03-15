@@ -3,8 +3,8 @@
 1. Clone your baseline profile: `git clone <profile-git-url>`
 2. Run that profile: `inspec exec <profile-name> -t mock:// --reporter json:<relative-path-and-name>.json`
 3. Load up the JSON report in [Heimdall](https://heimdall-lite.mitre.org/)
-4. Export to CSV with the following fields: `ID, Title, Description, CCI (optional), 800-53 Controls`
-5. Export the unique controls using: `NIST SP 800-53 Security and Privacy Control Coverage`
+4. From Heimdall, export to CSV with the following fields: `ID, Title, Description, CCI (optional), 800-53 Controls`. Let's call this **Control Data** file.
+5. Again from Heimdall, export the unique controls using: `CAAT Spreadsheet`
 
 ## Outline changes that are needed in the Overlay
 1. Open the exported CSVs using MS Excel
