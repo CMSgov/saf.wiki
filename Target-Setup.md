@@ -6,7 +6,7 @@
 * Find [available vagrant boxes](https://app.vagrantup.com/boxes/search?provider=virtualbox)
 * Select the one(s) you want to download - select the "New" tab to access the commands
 * `cd` to the dir you want to initialize the Vagrantfile in
-* Run the `vagrant init <your box name>
+* Run the `vagrant init < your box name >`
 * Run `vagrant up` to spin up the instance
 
 ### Creds:
