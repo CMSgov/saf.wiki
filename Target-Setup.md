@@ -15,4 +15,8 @@ From the command output of `vagrant up`, you will find
 * Username (default vagrant)
 * Default password is also vagrant
 
+### InSpec profile execution:
+* If your profile is cloned locally, `cd` to the dir in which the profile is located
+* Run `inspec exec < profile name > -t < transport >://127.0.0.1:< port > --user vagrant --password vagrant --reporter cli json:./Reports/< report name >.json`
+
 Use `vagrant halt` to stop the instance
