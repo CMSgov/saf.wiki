@@ -7,15 +7,6 @@
   └── inspec.yml
 ```
 
-### Steps
-* Use 'NA Caveats' sheet in the tracker to find baseline control IDs of NIST controls that are not applicable to different system categorizations
-* Populate the baseline control ID + NIST control in the `overlay_controls` input according to the system categorization
-* Update input values using ERB conditions for system categorizations and the `profile` tag
-
-### Best practices
-* Don't forget to account for `ENV['BASELINE'].nil?` conditions for inputs overrides if **Moderate** values are updated
-
-
 ### Templates
 
 <details>
@@ -120,3 +111,93 @@ include_controls '<baseline-profile-name>' do
 end
 
 ```
+</details>
+
+### Pre-requisites
+* Complete filling out the tracker using the other wikis
+* Ensure that a repo is created under github.com/CMS-Enterprise and you have access to it
+* Create a branch named `ars-5`
+* On that branch:
+  * Create the overlay structure (if it doesn't exist already) 
+  * Populate data from the templates
+  * Push to that branch
+  * Create a draft PR to the `main` branch
+
+## Development steps
+
+### Non-applicable controls
+* Navigate to the 'NA Caveats' sheet in the tracker
+* Looking at one system categorization at a time, find the highlighted NIST controls
+  * _Note: Highlighted NIST control means that it is present in the profile and not applicable to that system categorization_
+* Find the corresponding STIG IDs in the first column that have those NIST controls
+* Note down the STIG IDs that have all of their NIST controls highlighted for that system categorization
+  * _Note: If a STIG ID has one NIST control that is highlighted but another one that isn't, it will still be applicable and does not need to be set as NA_
+* Populate the `overlay_controls` input in inspec.yml by setting the STIG IDs that you noted down as NA for that system categorization
+
+<details>
+<summary><b>Example</b></summary>
+
+I see AC-02(01) highlighted in Moderate. That NIST control is mapped to the following STIG IDs
+> V-111 | AC-02(01)
+
+> V-222 | AC-02, AC-02(01)
+
+> V-333 | AC-02(01), CM-06
+
+In a scenario where AC-02 is also highlighted for Moderate but CM-06 is not highlighted/present for Moderate, the inspec.yml will look like this:
+
+```rb
+ - name: overlay_controls
+    desc: 'List of inapplicable controls/requirements in ARS 5.0 based on the system categorization'
+    type: Array
+   ...
+    <% elsif ENV['BASELINE'] == 'Moderate' || ENV['BASELINE'].nil? %> # Default
+    value:
+      - "V-111" # AC-02(01) Requirement NA
+      - "V-222" # AC-02, AC-02(01) Requirement NA
+   ...
+```
+
+Note that even if one NIST control is applicable (in this case CM-06), that STIG ID will not be listed for that system categorization
+</details>
+
+
+### Input overrides
+* Create a branch named `parameterize` on the baseline profile repo and switch to it
+* Navigate to controls in your tracker that have ARS values for any inputs that are different from the baseline
+* Review the control file from your profile to find where the baseline value is used (title, description, check text, fix text, code logic, etc)
+* Replace all occurrences of that baseline value with a new or existing input (if new, declare that input in the baseline's inspec.yml)
+* In the overlay's inspec.yml, state the same input again but with an additional `profile` tag which points to the name of your baseline profile (listed at depends > name in overlay's inspec.yml)
+* Update input values using ERB conditions for system categorizations that have ARS values differing from the baseline
+
+<details>
+<summary><b>Example</b></summary>
+V-444: Temporary account expiration time
+Baseline - 30 days
+ARS overlay
+* All HVAs - 12 hours
+* High - 30 days
+* Moderate - 60 days
+* Low - NA
+
+Overlay's inspec.yml:
+```rb
+  - name: temp_account_expiration # V-444
+    desc: "Temporary account expiration period"
+    type: Numeric
+    <% if ['High-HVA', 'Moderate-HVA'].include? ENV['BASELINE'] %>
+    value: 0.5
+    <% elsif ENV['BASELINE'] == 'High' %>
+    value: 30 # same as the baseline parameter (Feb 2023)
+    <% elsif ENV['BASELINE'] == 'Moderate' || ENV['BASELINE'].nil? %>
+    value: 60
+    <% end %>
+    profile: baseline-profile-name
+```
+
+</details>
+
+### Best practices
+* Files and directories must be named exactly as noted in the structure section above
+* Ensure that the data types for inputs in the overlay's inspec.yml match with the baseline's inspec.yml
+* Don't forget to account for `ENV['BASELINE'].nil?` conditions for inputs overrides if **Moderate** values are updated
