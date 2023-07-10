@@ -128,7 +128,7 @@ end
 ### Non-applicable controls
 * Navigate to the 'NA Caveats' sheet in the tracker
 * Looking at one system categorization at a time, find the highlighted NIST controls
-  * _Note: Highlighted NIST control means that it is present in the profile and not applicable to that system categorization_
+  * _Note: Highlighted NIST control means that it is present in the profile **and** not applicable to that system categorization_
 * Find the corresponding STIG IDs in the first column that have those NIST controls
 * Note down the STIG IDs that have all of their NIST controls highlighted for that system categorization
   * _Note: If a STIG ID has one NIST control that is highlighted but another one that isn't, it will still be applicable and does not need to be set as NA_
