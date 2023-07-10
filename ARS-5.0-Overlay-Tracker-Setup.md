@@ -12,6 +12,7 @@
 3. Follow instructions from sheet 1 of the template to fill out the columns
 4. Use unique controls that you got from step 5 above to fill the third column on NA Caveats sheet (remember to pad them to conform to `XX-NN(NN)` format)
 5. Start going through NIST controls for every STIG/CIS control to find changes/applicability according to [CMS ARS 5](https://www.cms.gov/research-statistics-data-and-systems/cms-information-technology/informationsecurity/information/acceptable-risk-safeguards-50x)
+    * _Note: NIST controls listed as `Supplemental` in ARS 5 are applicable to all system categorizations_
 6. Find out which values in the baseline need to be parameterized (create a branch accordingly)
 7. Note down input names and new ARS values in the tracker for those controls
 
