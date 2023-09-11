@@ -7,6 +7,6 @@ Follow this guide to develop an InSpec overlay profile based on [CMS ARS](https:
 ### CMS ARS overlay development:
 * [Overlay Tracker Setup](https://github.com/CMSgov/saf/wiki/ARS-5.0-Overlay-Tracker-Setup): Outline the changes required
 * [Overlay Target Setup](https://github.com/CMSgov/saf/wiki/Overlay-Target-Setup)
-* [Overlay Development](https://github.com/CMSgov/saf/wiki/ARS-5.0-Overlay-Development)
+* [Overlay Development](https://github.com/CMSgov/saf/wiki/CMS-ARS-Overlay-Development)
 
 Please skim through [the best practices](https://github.com/CMSgov/saf/wiki/Best-Practices) before contributing or creating a pull request.
