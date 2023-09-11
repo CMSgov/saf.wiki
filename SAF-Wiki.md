@@ -9,4 +9,4 @@ Follow this guide to develop an InSpec overlay profile based on [CMS ARS](https:
 * [Overlay Target Setup](https://github.com/CMSgov/saf/wiki/Overlay-Target-Setup): Spin up target to test your profile against
 * [Overlay Development](https://github.com/CMSgov/saf/wiki/CMS-ARS-Overlay-Development): Develop the overlay based on the tracker and test your overlay using your targets
 
-Please skim through [the best practices](https://github.com/CMSgov/saf/wiki/Best-Practices) before contributing or creating a pull request.
+_Note: Please skim through [the best practices](https://github.com/CMSgov/saf/wiki/Best-Practices) before contributing or creating a pull request._
